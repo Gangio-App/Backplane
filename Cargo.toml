@@ -1,0 +1,23 @@
+[package]
+name = "backplane"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Gangio's scaling layer: shared pub/sub fan-out, fail-fast limiters, request coalescing and consistent-hash routing"
+repository = "https://github.com/Gangio-App/Backplane"
+rust-version = "1.75"
+
+[features]
+default = ["redis"]
+# Shared Redis subscriber hub (needs a tokio runtime context)
+redis = ["dep:fred", "dep:tokio"]
+
+[dependencies]
+futures = "0.3"
+async-channel = "2"
+log = "0.4"
+fred = { version = "8.0.1", features = ["subscriber-client"], optional = true }
+tokio = { version = "1", features = ["rt", "sync"], optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
